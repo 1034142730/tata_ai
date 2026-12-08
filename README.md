@@ -1,13 +1,42 @@
 #  AI claude桌面 一键配置环境 客户端
 
- AI Windows 客户端，支持卡密激活、Claude Desktop 配置、余额查询和使用记录。
+ 适用于 Windows 和 macOS，支持卡密激活、Claude Desktop 配置、余额查询和使用记录。
 
 ## 下载（Windows 1.1.10）
 
 - **[Windows x64 便携版（EXE）](https://github.com/1034142730/tata_ai/releases/download/1.1.10/TataAI-Client-1.1.10-win-x64.exe)**，下载后右击管理员方式运行。
 - [Windows x64 压缩包（ZIP）](https://github.com/1034142730/tata_ai/releases/download/1.1.10/TataAI-Client-1.1.10-win-x64.zip)，解压后管理员运行 EXE。
 
+## macOS 1.1.13
+
+在苹果菜单 →「关于本机」查看 Mac 的芯片类型，再下载对应的安装包。
+
+- **[Apple 芯片版（arm64 DMG）](https://github.com/1034142730/tata_ai/releases/download/1.1.13/TataAI-Client-1.1.13-mac-arm64.dmg)**，适用于 M 系列芯片。[SHA-256 校验文件](https://github.com/1034142730/tata_ai/releases/download/1.1.13/TataAI-Client-1.1.13-mac-arm64.dmg.sha256)
+- **[Intel 芯片版（x64 DMG）](https://github.com/1034142730/tata_ai/releases/download/1.1.13/TataAI-Client-1.1.13-mac-x64.dmg)**，适用于 Intel 处理器。[SHA-256 校验文件](https://github.com/1034142730/tata_ai/releases/download/1.1.13/TataAI-Client-1.1.13-mac-x64.dmg.sha256)
+
+### 安装与启动
+
+1. 退出旧版塔塔工具。双击 DMG，把「塔塔AI配置工具」拖到「Applications／应用程序」。如出现同名提示，选「替换」。
+2. 从访达「应用程序」双击「塔塔AI配置工具」，用塔塔账号登录。
+3. 安装 [官方 Claude Desktop](https://claude.com/download)，回到塔塔首页点击「打开 Claude Desktop」。看到「已写入 N 个网关模型」后，在 Claude Desktop 新建会话并打开模型菜单。可用模型以网关给当前账号返回的列表为准。
+
+### 首次打开被 macOS 拦截
+
+本版未使用 Apple Developer ID 签名或 Apple 公证。请确认 DMG 来自上面的 GitHub 下载链接。如果 macOS 提示无法验证开发者，打开「系统设置 → 隐私与安全性」，滚动到「安全性」，看到「仍要打开」时点击确认。[Apple 官方说明](https://support.apple.com/en-us/102445)
+
+如果提示「已损坏」且没有「仍要打开」，先打开「终端」，输入 `shasum -a 256` 并加一个空格，把下载的 DMG 拖到终端中按回车。将输出的哈希与对应的校验文件核对，一致后再运行下面的命令。它只移除「应用程序」中这份应用的下载隔离标记。
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/塔塔AI配置工具.app"
+```
+
+命令执行成功后，回到访达「应用程序」双击工具。如果终端提示找不到文件，输入 `xattr -dr com.apple.quarantine` 并加一个空格，把「应用程序」里的工具图标拖入终端填入实际路径，再按回车。
+
 ## 版本说明
+
+### 1.1.13（macOS）
+
+- 使用当前账号从网关获取 Claude 模型列表，写入本机配置后打开 Claude Desktop。
 
 ### 1.1.10（Windows）
 
@@ -24,7 +53,7 @@
 
 - 注册或登录成功后自动获取密钥并配置 Claude Desktop，无需再次粘贴卡密。
 - 激活失败保留登录状态，可点击「重新激活」；重复登录复用密钥。
-- 余额为零仍需兑换充值。Mac 目前仍提供 1.1.6。
+- 余额为零仍需兑换充值。
 
 
 ### 1.1.6
@@ -79,7 +108,7 @@
 
 ### 7. Claude Desktop
 需要使用 Claude Desktop 时，请先安装官方程序，客户端可通过「重新检测」检查是否安装。
-Windows 1.1.9 注册或登录后会自动配置 Claude Desktop；如失败，点击「重新激活」。Mac 1.1.6 暂未包含账号登录后自动激活功能，请按配置提示操作或联系管理员。
+Windows 1.1.9 注册或登录后会自动配置 Claude Desktop；如失败，点击「重新激活」。macOS 1.1.13 登录后，点击「打开 Claude Desktop」即可获取并写入当前账号可用的模型。
 
 ### 8. 更新客户端
 启动时客户端会检查后台发布的版本：
